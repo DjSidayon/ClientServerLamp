@@ -1,0 +1,5 @@
+﻿  CallbackHandler.cpp
+C:\TEMP\MME2019\Client\CallbackHandler.h(3,10): fatal error C1083: Cannot open include file: 'Communication.h': No such file or directory
+  Client.cpp
+C:\TEMP\MME2019\Client\CallbackHandler.h(3,10): fatal error C1083: Cannot open include file: 'Communication.h': No such file or directory
+  Generating Code...

@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Release\\DmxDllAccess.obj",
+            "outputs": [
+                "x64\\Release\\DmxDllAccess.cpp.obj.dt.module.json",
+                "x64\\Release\\DmxDllAccess.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Neues Profil",
+    "Projects": [
+      {
+        "Path": "Server\\Server.vcxproj",
+        "Action": "StartWithoutDebugging"
+      }
+    ]
+  }
+]
