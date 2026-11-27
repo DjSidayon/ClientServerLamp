@@ -11,57 +11,64 @@ using namespace std;
  */
 int main(int argc, char *argv[])
 {
-  cout << "Hello World!" << endl;;
+    //cout << "Hello World!" << endl;; //TODO DJ: delete this line later.
 
-  unsigned short serverPort = 8000;
-  const char *servername = nullptr;
+    unsigned short serverPort = 8000;
+    const char *servername = nullptr;
 
-  /**
-   * Command line: Network.exe [server address] → argc: 2, argv[0] = Network.exe, argv[1] = server address
-   * Otherwise: Network.exe → argc: 1, argv[0] = Network.exe, and the server is started.
-   * Example: Client.exe 192.168.1.10
-   */
-  if (argc > 1)
-  {
-    servername = argv[1];
-  }
-  else
-  {
-    cerr << "need server name to connect to" << endl;
-    return -1;
-  }
+    /**
+     * Command line: Network.exe [server address] → argc: 2, argv[0] = Network.exe, argv[1] = server address
+     * Otherwise: Network.exe → argc: 1, argv[0] = Network.exe, and the server is started.
+     * Example: Client.exe 192.168.1.10
+     */
+    if (argc > 1)
+    {
+      servername = argv[1];
+    }
+    else
+    {
+      cerr << "need server name to connect to" << endl;
+      return -1;
+    }
 
-  std::shared_ptr<CommCallbacks> myCallbackHandler(new CallbackHandler());
-  Communication myComm(myCallbackHandler);
+    std::shared_ptr<CommCallbacks> myCallbackHandler(new CallbackHandler());
+    Communication myComm(myCallbackHandler);
 
-  bool res = myComm.Connect(servername, serverPort);
+    /**
+     * Triggers setServerPort() and setActiveConnect() in TCPLayer, 
+     * then activates the connection via activate() in TCPLayer, 
+     * which calls TCPConnect() to establish the connection.
+     */
+    bool res = myComm.Connect(servername, serverPort); 
 
-  std::cout << "client started for server " << servername << " at port " << serverPort << " result " << res << std::endl;
-  if (res)
-  {
-    char inputstr[100];
+	//std::cout << "client started for server " << servername << " at port " << serverPort << " result " << res << std::endl; //TODO DJ: delete this line later.
 
-    do {
-      memset(inputstr, 0, sizeof(inputstr));
-      std::cin.getline(inputstr, sizeof(inputstr));
+    if (res)
+    {
+      char inputstr[100];
 
-      std::cout << "sending >>" << inputstr << std::endl;
+      do {
+        memset(inputstr, 0, sizeof(inputstr));
+        std::cin.getline(inputstr, sizeof(inputstr));
 
-      // send command
-      myComm.WriteToPartner(inputstr, strlen(inputstr) + 1);
+        //std::cout << "sending >>" << inputstr << std::endl; //TODO DJ: delete this line later.
+        std::cout << "Client >> " << inputstr << std::endl; 
 
-      // wait some time - msecs
-      OS_Sleep(100);
+        // send command
+        myComm.WriteToPartner(inputstr, strlen(inputstr) + 1);
 
-      // check for answers
-      while (myComm.IsMessagePending())
-        myComm.ProcessMessage();
+        // wait some time - msecs
+        OS_Sleep(100);
 
-    } while (strcmp(inputstr, "ENDE"));
-  }
-  myComm.Disconnect();
+        // check for answers
+        while (myComm.IsMessagePending())
+          myComm.ProcessMessage();
 
-  return 0;
+      } while (strcmp(inputstr, "ENDE"));
+    }
+    myComm.Disconnect();
+
+    return 0;
 }
 
 

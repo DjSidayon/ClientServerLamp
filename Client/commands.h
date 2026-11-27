@@ -9,12 +9,19 @@ typedef enum
 	LIST,
 	SET,
 	DIM,
-	GET
+	GET,
 	BLACKOUT,
 	FADE,
 	INFO,
-	NOP,
+	NOOP,
 	QUIT
 }ClientCmd_t;
+
+typedef struct
+{
+	ClientCmd_t cmd;
+	unsigned short lamp;
+	signed short brightness;
+}ClientCmdParams_t;
 
 #endif /* COMMANDS_H_ */
