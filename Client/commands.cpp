@@ -1,14 +1,15 @@
 #include "commands.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <ctype.h>
 
-#define MAX_TIME_MS		("60000")
-#define MIN_BRIGHTNESS	("0")
-#define MAX_BRIGHTNESS	("100")
-#define LAMP_1			("1")
-#define LAMP_6			("6")
-#define ALL_LAMPS		("7")
+#define MAX_TIME_MS		(60000)
+#define MIN_BRIGHTNESS	(0)
+#define MAX_BRIGHTNESS	(100)
+#define LAMP_1			(1)
+#define LAMP_6			(6)
+#define ALL_LAMPS		(7)
 
 /* Function prototypes */
 static bool evalFadeLamp(const char* cmds);
@@ -109,6 +110,7 @@ static bool evalSetLamp(const char* cmds)
 {
 	bool ret = true;
 	bool found = false;
+	char* endptr;
 	char cmd[4];
 	char lamp[2];
 	char color[8];
@@ -116,20 +118,19 @@ static bool evalSetLamp(const char* cmds)
 	const char color_array[8][8] = {"ROT", "GRUEN", "BLAU", "WEISS", "GELB", "CYAN", "MAGENTA", "AUS"};
 
 	
-	if (sscanf_s(cmds, "%3s %1d %s %3d", cmd, sizeof(cmd), lamp, sizeof(lamp), color, sizeof(color), brightness, sizeof(brightness)) == 4)
+	if (sscanf_s(cmds, "%3s %1s %s %3s", cmd, sizeof(cmd), lamp, sizeof(lamp), color, sizeof(color), brightness, sizeof(brightness)) == 4)
 	{
+		long lamp_num = strtol(lamp, &endptr, 10);
+		long brightness_num = strtol(brightness, &endptr, 10);
+
+		printf("DBG: evalSetLamp() - %s %s %s %s\n", cmd, lamp, color, brightness);
 		convertToUpper((char*)color, strlen(color));
 		
-		if ((strncmp(lamp, LAMP_1, 1) != 0) || (strncmp(lamp, LAMP_6, 1) != 0) &&
-			((strncmp(brightness, MIN_BRIGHTNESS, strlen(MIN_BRIGHTNESS)) != 0) || (strncmp(brightness, MAX_BRIGHTNESS, strlen(MAX_BRIGHTNESS)) != 0)))
+		if ( ((lamp_num < LAMP_1) || (lamp_num > LAMP_6)) || 
+			 ((brightness_num < MIN_BRIGHTNESS) || (brightness_num > MAX_BRIGHTNESS)) )
 		{
 			ret = false;
 		}
-		//if ( ((lamp < LAMP_1) || (lamp > LAMP_6)) && 
-		//	 ((brightness < MIN_BRIGHTNESS) || (brightness > MAX_BRIGHTNESS) || (brightness == INVALID)) )
-		//{
-		//	ret = false;
-		//}
 		else
 		{
 			for (int i = 0; i < 8; i++)
