@@ -44,21 +44,23 @@ void evaluateCmds(const char* cmds)
 		return;
 	}
 
+
+
 	convertToUpper(cmd, strlen(cmd));
 
 	//TODO DJ: Will be deleted later. This is just for debugging purposes to see what command was sent.
-	if      (strncmp(cmd, "HELO", 4) == 0)			ret = evalHello(cmds);
-	else if (strncmp(cmd, "SET", 3) == 0)			ret = evalSetLamp(cmds);
-	else if (strncmp(cmd, "DIM", 3) == 0)			ret = evalDimLamp(cmds);
-	else if (strncmp(cmd, "GET", 3) == 0)			ret = evalGetLamp(cmds);
-	else if (strncmp(cmd, "FADE", 4) == 0)			ret = evalFadeLamp(cmds);
+	if      (strcmp(cmd, "HELO") == 0)			ret = evalHello(cmds);
+	else if (strcmp(cmd, "SET") == 0)			ret = evalSetLamp(cmds);
+	else if (strcmp(cmd, "DIM") == 0)			ret = evalDimLamp(cmds);
+	else if (strcmp(cmd, "GET") == 0)			ret = evalGetLamp(cmds);
+	else if (strcmp(cmd, "FADE") == 0)			ret = evalFadeLamp(cmds);
 
-	else if (strncmp(cmd, "BLACKOUT", 8) == 0)		{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "BLACKOUT", strlen("BLACKOUT")); }
-	else if (strncmp(cmd, "LIST", 4) == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "LIST", strlen("LIST")); }
-	else if (strncmp(cmd, "INFO", 4) == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "INFO", strlen("INFO")); }
-	else if (strncmp(cmd, "NOOP", 4) == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "NOOP", strlen("NOOP")); }
-	else if (strncmp(cmd, "QUIT", 4) == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "QUIT", strlen("QUIT")); }
-	else                                            ret = false;
+	else if (strcmp(cmd, "BLACKOUT") == 0)		{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "BLACKOUT", strlen("BLACKOUT")); }
+	else if (strcmp(cmd, "LIST") == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "LIST", strlen("LIST")); }
+	else if (strcmp(cmd, "INFO") == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "INFO", strlen("INFO")); }
+	else if (strcmp(cmd, "NOOP") == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "NOOP", strlen("NOOP")); }
+	else if (strcmp(cmd, "QUIT") == 0)			{ ret = true; strncpy_s(g_client_cmds.cmd, sizeof(g_client_cmds.cmd), "QUIT", strlen("QUIT")); }
+	else                                          ret = false;
 
 	g_client_cmds.valid_params = ret;
 }

@@ -91,6 +91,3 @@ static void debugPrintCommands(void)
 	std::cout << "TIME[ms]:       " << p_client->time_ms << std::endl;
     std::cout << "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
 }
-
-
-
