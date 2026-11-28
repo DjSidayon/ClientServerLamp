@@ -14,8 +14,6 @@ static void debugPrintCommands(void);
  */
 int main(int argc, char *argv[])
 {
-    //cout << "Hello World!" << endl;; //TODO DJ: delete this line later.
-
     unsigned short serverPort = 8000;
     const char *servername = nullptr;
 
@@ -54,12 +52,11 @@ int main(int argc, char *argv[])
         memset(inputstr, 0, sizeof(inputstr));
         std::cin.getline(inputstr, sizeof(inputstr));
 
-        //std::cout << "sending >>" << inputstr << std::endl; //TODO DJ: delete this line later.
-        std::cout << "Client >> " << inputstr << std::endl;
-		evaluateCmds(inputstr);
-        debugPrintCommands();
+        std::cout << "\nClient >> " << inputstr << std::endl;
+		
+        evaluateCmds(inputstr);
+        debugPrintCommands(); //DEBUG
        
-
         // send command
         myComm.WriteToPartner(inputstr, strlen(inputstr) + 1);
 
@@ -83,15 +80,16 @@ int main(int argc, char *argv[])
 static void debugPrintCommands(void)
 {
     ClientCmdParams_t *p_client = getClientCmds();
-    std::cout << "\n<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< DEBUG CLIENT COMMANDS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
-    std::cout << "\n(CMD --> HELO:0 | LIST:1 | SET:2 | DIM:3 | GET:4 | BLACKOUT:5 | FADE:6 | INFO:7 | NOOP:8 | QUIT:9)" << std::endl;
-    std::cout << "\nCMD:            " << p_client->cmd << std::endl;
-    std::cout << "\nLAMP:           " << p_client->lamp << std::endl;
-    std::cout << "\nBRIGHTNESS:     " << p_client->brightness << std::endl;
-	std::cout << "\nVERSION:        " << p_client->version << std::endl;
-	std::cout << "\nUSER:           " << p_client->user << std::endl;
-	std::cout << "\nCOLOR:          " << p_client->color << std::endl;
-    std::cout << "\nVALID_PARAMS:   " << p_client->valid_params << "\n" << std::endl;
+    std::cout << "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< DEBUG CLIENT COMMANDS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
+    std::cout << "CMD:            " << p_client->cmd << std::endl;
+    std::cout << "LAMP:           " << p_client->lamp << std::endl;
+    std::cout << "BRIGHTNESS:     " << p_client->brightness << std::endl;
+	std::cout << "VERSION:        " << p_client->version << std::endl;
+	std::cout << "USER:           " << p_client->user << std::endl;
+	std::cout << "COLOR:          " << p_client->color << std::endl;
+    std::cout << "VALID_PARAMS:   " << p_client->valid_params << std::endl;
+	std::cout << "TIME[ms]:       " << p_client->time_ms << std::endl;
+    std::cout << "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
 }
 
 

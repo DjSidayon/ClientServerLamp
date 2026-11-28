@@ -7,11 +7,12 @@
 typedef struct
 {
 	char cmd[10];
-	char lamp[2];
+	char lamp[4];
 	char brightness[4];
 	char version[9];
 	char user[21];
 	char color[8];
+	char time_ms[6];
 	bool valid_params;
 }ClientCmdParams_t;
 
