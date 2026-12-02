@@ -312,7 +312,7 @@ void TCPLayer::workProc()
                 memset(hostname, 0, sizeof(hostname));
                 sprintf(hostname, "%s:%u", inet_ntoa(client.sin_addr), ntohs(client.sin_port) );
                 
-                std::cout << "protocol connection requested from " << hostname << std::endl;
+                std::cout << "Connection request: " << hostname << std::endl;
 
                 if (ISSOCKETINVALID(PartnerSock))
                 {

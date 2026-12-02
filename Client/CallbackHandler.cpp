@@ -14,5 +14,5 @@ void CallbackHandler::ConnectionLost()
 void CallbackHandler::DataReceived(const char *data, unsigned len)
 {
     // here we rely on the fact that the data is a string!
-    std::cout << "Server << " << data << std::endl;
+    std::cout << "From Server >> " << data << std::endl;
 }

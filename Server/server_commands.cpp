@@ -162,7 +162,7 @@ ServerReply_t evaluateServerCmd(const char* line)
 	std::string cmd;
 	Args_t      args;
 
-	printf("Client << %s\n", line);
+	printf("From Client >> %s\n", line);
 
 	size_t argc = splitArgs(line, &cmd, &args);
 	if (cmd.empty())
@@ -259,7 +259,6 @@ static void cmdHelo(const Args_t& args, ServerReply_t* reply)
 
 	g_client_name = args[1];
 	g_state       = SESSION_READY;
-	printf("Session: Client '%s' angemeldet\n", g_client_name.c_str());
 	addLine(reply, "200 Hello " + g_client_name);
 }
 

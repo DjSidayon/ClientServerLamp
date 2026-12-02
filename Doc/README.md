@@ -18,10 +18,10 @@ Der Network-Ordner enthält zusätzlich eine eigene main.cpp mit einem einfachen
 
 ## DRCP-Server testen
 
-Der Server bindet die DRCP-Befehlsauswertung und die Lampenverwaltung ein. `lampen.txt` wird standardmäßig neben der Server-EXE gesucht; alternativ kann der Pfad als erstes Argument angegeben werden. Der Client erwartet die Serveradresse:
+Der Server bindet die DRCP-Befehlsauswertung und Lampenverwaltung mit den drei RFC-Lampen fest ein: `links` auf Kanal 1, `mitte` auf Kanal 5 und `rechts` auf Kanal 20. Der Client erwartet die Serveradresse:
 
 ```text
-Server.exe [pfad\zu\lampen.txt]
+Server.exe
 Client.exe <serveradresse>
 ```
 
