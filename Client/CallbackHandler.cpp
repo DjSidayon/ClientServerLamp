@@ -3,16 +3,16 @@
 
 void CallbackHandler::NewConnectionCB(const char *hostname)
 {
-  std::cout << "got new connection from " << hostname << std::endl;
+    std::cout << "Connection to '" << hostname << "' server established.\n" << std::endl;
 }
 
 void CallbackHandler::ConnectionLost()
 {
-  std::cout << "connection lost" << std::endl;
+    std::cout << "connection lost" << std::endl;
 }
 
 void CallbackHandler::DataReceived(const char *data, unsigned len)
 {
-  // here we rely on the fact that the data is a string!
-  std::cout << "got new data >>" << data << "<< len " << len << std::endl;
+    // here we rely on the fact that the data is a string!
+    std::cout << "Server << " << data << std::endl;
 }
