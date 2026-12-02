@@ -1,2 +1,11 @@
 .vs/
 Debug/
+Release/
+Server/Debug/
+Client/Debug/
+Network/Debug/
+DMX/Debug/
+Server/Release/
+Client/Release/
+Network/Release/
+DMX/Release/
