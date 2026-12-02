@@ -1,5 +1,5 @@
 #pragma once
-
+#include <string>
 #include <Communication.h> //This is in the Network project, so it must be added as a reference to the Server project.
 
 #include "DmxDllAccess.h"
@@ -23,7 +23,9 @@ public:
   virtual void DataReceived(const char *data, unsigned len);
 
 private:
-  Communication *myComm;
+  void SendReply(const std::string &text);
+
+  Communication *myComm = nullptr;
   DmxDllAccess myDll;
 };
 
