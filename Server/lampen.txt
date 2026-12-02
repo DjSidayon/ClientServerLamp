@@ -1,0 +1,4 @@
+# lampen.txt: nummer startkanal name
+1 1 links
+2 5 mitte
+3 20 rechts
