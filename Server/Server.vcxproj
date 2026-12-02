@@ -158,11 +158,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DmxDllAccess.cpp" />
+    <ClCompile Include="server_commands.cpp" />
+    <ClCompile Include="lamps.cpp" />
     <ClCompile Include="Server.cpp" />
     <ClCompile Include="ServerCallbackHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DmxDllAccess.h" />
+    <ClInclude Include="server_commands.h" />
+    <ClInclude Include="lamps.h" />
     <ClInclude Include="ServerCallbackHandler.h" />
   </ItemGroup>
   <ItemGroup>

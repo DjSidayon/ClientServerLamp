@@ -32,7 +32,16 @@ DmxDllAccess::DmxDllAccess()
 
 DmxDllAccess::~DmxDllAccess()
 {
-  delete myLevels;
+  ShutDown();
+  delete[] myLevels;
+  if (myDll)
+  {
+    FreeLibrary(myDll);
+    myDll = 0;
+  }
+  pGetDMXInterface = 0;
+  pSetLevel = 0;
+  pGetMaxChannels = 0;
 }
 
 // return true if dll/functions found
@@ -41,11 +50,14 @@ bool DmxDllAccess::Init()
 {
   if (isInit) return true;
 
-  myDll = LoadLibraryA("DMX510.dll");
-  if (! myDll) 
+  if (!myDll)
   {
-    cerr << "cannot locate dll DMX510.dll" << endl;
-    return false;
+    myDll = LoadLibraryA("DMX510.dll");
+    if (!myDll)
+    {
+      cerr << "cannot locate dll DMX510.dll" << endl;
+      return false;
+    }
   }
 
 //  cout << "dll loaded" << endl;
@@ -87,7 +99,7 @@ bool DmxDllAccess::Init()
 
   // allocate space for levels
   maxChannels = GetMaxChannels();
-  if (maxChannels == 0)
+  if (maxChannels <= 0)
   {
     // no channels
     cerr << "no channels found" << endl;
@@ -95,6 +107,7 @@ bool DmxDllAccess::Init()
   }
 //  cout << "found maxChannels >" << maxChannels << "<" << endl;
   
+  delete[] myLevels;
   myLevels = new unsigned char[maxChannels+10];   // +10 for safety
 
   // initialize all levels to 0
@@ -131,7 +144,7 @@ bool DmxDllAccess::UpdateChannels()
 
   if (myLevels && pSetLevel)
   {
-    res = (*pSetLevel)((char *)myLevels, maxChannels-1);
+    res = (*pSetLevel)((char *)myLevels, maxChannels);
   }
 
   return res;
@@ -154,10 +167,15 @@ const char *DmxDllAccess::GetDMXInterface()
 // arraylength = 2*count
 bool DmxDllAccess::SetChannelValue( int *kvp, int count )
 {
+  if (!isInit || !myLevels || !kvp || count < 0)
+  {
+    return false;
+  }
+
   for (int i=0; i<count; ++i)
   {
 	// check channel id
-    if (kvp[i*2] > 0 && kvp[2*i] < 511)
+    if (kvp[i*2] > 0 && kvp[2*i] <= maxChannels)
     {
       myLevels[kvp[2*i]-1] = (unsigned char)(kvp[2*i+1]);
 

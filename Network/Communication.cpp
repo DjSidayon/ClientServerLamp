@@ -25,7 +25,10 @@ bool Communication::Activate(unsigned short port)
 {
   this->setServerPort(port);
 
-  this->activate();
+  if (!this->activate())
+  {
+    return false;
+  }
 
   // start worker
   keepRunning = true;
@@ -76,13 +79,23 @@ bool Communication::IsServer()
   return !(this->isActiveConnect());
 }
 
+bool Communication::IsMessagePending()
+{
+  std::lock_guard<std::mutex> guard(m_telegramListMutex);
+  return !m_telegramList_In.empty();
+}
+
 bool Communication::WriteToPartner(const char *buf, unsigned len)
 {
   Telegram tel;
-  if (buf)
+  if (buf && len > 0)
   {
     tel.m_flag = DATA;
-    tel.m_msg = buf;
+    tel.m_msg.assign(buf, len);
+  }
+  else
+  {
+    return false;
   }
 
 #ifdef SHOWMESSAGE
@@ -95,6 +108,25 @@ bool Communication::WriteToPartner(const char *buf, unsigned len)
   }
 
   return true;
+}
+
+bool Communication::CloseConnection(const char *buf, unsigned len)
+{
+  Telegram tel;
+  tel.m_flag = CLOSE_CONNECTION;
+  if (buf && len > 0)
+  {
+    tel.m_msg.assign(buf, len);
+  }
+
+  std::lock_guard<std::mutex> guard(m_telegramListMutex);
+  m_telegramList_Out.push_back(tel);
+  return true;
+}
+
+void Communication::SetBusyMessage(const std::string &message)
+{
+  setBusyMessage(message);
 }
 
 bool Communication::ProcessMessage() 
@@ -144,7 +176,7 @@ void Communication::telegramCB(const char *buf, unsigned len)
   if (buf)
   {
     tel.m_flag = DATA;
-    tel.m_msg = buf;
+    tel.m_msg.assign(buf, len);
   }
 
 #ifdef SHOWMESSAGE
@@ -197,24 +229,31 @@ void Communication::workFunc()
 
     {
       // take one msg out of input queue & dispatch to cb interface
-      Telegram tel;
-
+      while (true)
       {
-        std::lock_guard<std::mutex> guard(m_telegramListMutex);
-        if (!m_telegramList_Out.empty())
+        Telegram tel;
         {
+          std::lock_guard<std::mutex> guard(m_telegramListMutex);
+          if (m_telegramList_Out.empty())
+          {
+            break;
+          }
           tel = m_telegramList_Out.front();
           m_telegramList_Out.pop_front();
         }
-      }
 
-      if (isConnected())
-      {
-        if (tel.m_flag != EMPTY)
+        if (isConnected())
         {
-          this->writeToClient(tel.m_msg.c_str(), tel.m_msg.length()+1);
+          if (!tel.m_msg.empty())
+          {
+            this->writeToClient(tel.m_msg.data(), (unsigned)tel.m_msg.length());
+          }
+          if (tel.m_flag == CLOSE_CONNECTION)
+          {
+            this->forceDisconnect();
+            break;
+          }
         }
-
       }
 
       // check partner connection

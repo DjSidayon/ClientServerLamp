@@ -1,4 +1,4 @@
-#include "commands.h"
+#include "server_commands.h"
 #include "lamps.h"
 #include <stdio.h>
 #include <string.h>
@@ -101,7 +101,7 @@ ServerReply_t serverCmdsFeed(const char* data, unsigned len)
 	ServerReply_t result;
 	result.close_connection = false;
 
-	for (unsigned i = 0; (i < len) && (data[i] != '\0'); i++)
+	for (unsigned i = 0; i < len; i++)
 	{
 		char c = data[i];
 

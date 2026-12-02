@@ -2,12 +2,58 @@
 //
 
 #include "CallbackHandler.h"
-#include "commands.h"
+#include "client_commands.h"
 
+#include <cstring>
 #include <iostream>
+#include <string>
 using namespace std;
 
-static void debugPrintCommands(void);
+static std::string buildCommand(const ClientCmdParams_t &params)
+{
+  std::string command = params.cmd;
+  if (strcmp(params.cmd, "HELO") == 0)
+  {
+    command += " ";
+    command += params.version;
+    command += " ";
+    command += params.user;
+  }
+  else if (strcmp(params.cmd, "SET") == 0)
+  {
+    command += " ";
+    command += params.lamp;
+    command += " ";
+    command += params.color;
+    if (params.brightness[0] != '\0')
+    {
+      command += " ";
+      command += params.brightness;
+    }
+  }
+  else if (strcmp(params.cmd, "DIM") == 0)
+  {
+    command += " ";
+    command += params.lamp;
+    command += " ";
+    command += params.brightness;
+  }
+  else if (strcmp(params.cmd, "GET") == 0 && params.lamp[0] != '\0')
+  {
+    command += " ";
+    command += params.lamp;
+  }
+  else if (strcmp(params.cmd, "FADE") == 0)
+  {
+    command += " ";
+    command += params.lamp;
+    command += " ";
+    command += params.brightness;
+    command += " ";
+    command += params.time_ms;
+  }
+  return command;
+}
 
 /**
  * Functionality almost identical to the client() function in Network/main.cpp, but this is a standalone client application.
@@ -53,12 +99,17 @@ int main(int argc, char *argv[])
         std::cin.getline(inputstr, sizeof(inputstr));
 
         std::cout << "\nClient >> " << inputstr << std::endl;
+
+        if (_stricmp(inputstr, "ENDE") == 0)
+        {
+          strcpy_s(inputstr, sizeof(inputstr), "QUIT");
+        }
 		
         evaluateCmds(inputstr);
-        debugPrintCommands(); //DEBUG
-       
-        // send command
-        myComm.WriteToPartner(inputstr, strlen(inputstr) + 1);
+        ClientCmdParams_t *params = getClientCmds();
+        std::string command = params->valid_params ? buildCommand(*params) : inputstr;
+        command += "\r\n";
+        myComm.WriteToPartner(command.data(), (unsigned)command.length());
 
         // wait some time - msecs
         OS_Sleep(100);
@@ -67,27 +118,9 @@ int main(int argc, char *argv[])
         while (myComm.IsMessagePending())
           myComm.ProcessMessage();
 
-      } while (strcmp(inputstr, "ENDE"));
+      } while (_stricmp(inputstr, "QUIT") != 0);
     }
     myComm.Disconnect();
 
     return 0;
-}
-
-/**
- * Debugging note: command and parameters will be displayed. 
- */
-static void debugPrintCommands(void)
-{
-    ClientCmdParams_t *p_client = getClientCmds();
-    std::cout << "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< DEBUG CLIENT COMMANDS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
-    std::cout << "CMD:            " << p_client->cmd << std::endl;
-    std::cout << "LAMP:           " << p_client->lamp << std::endl;
-    std::cout << "BRIGHTNESS:     " << p_client->brightness << std::endl;
-	std::cout << "VERSION:        " << p_client->version << std::endl;
-	std::cout << "USER:           " << p_client->user << std::endl;
-	std::cout << "COLOR:          " << p_client->color << std::endl;
-    std::cout << "VALID_PARAMS:   " << p_client->valid_params << std::endl;
-	std::cout << "TIME[ms]:       " << p_client->time_ms << std::endl;
-    std::cout << "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
 }

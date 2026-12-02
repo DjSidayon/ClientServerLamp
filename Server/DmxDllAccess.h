@@ -15,6 +15,7 @@ public:
 
   // return value from interface
   const char *GetDMXInterface();
+  bool IsInit() const { return isInit; }
 
   // set a channel value, always provide id/value pairs
   // arraylength = 2*count

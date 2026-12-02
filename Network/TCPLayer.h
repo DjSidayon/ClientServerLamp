@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <atomic>
+#include <string>
 #include "OS_depend.h"
 
 class TCPLayer  
@@ -52,6 +54,7 @@ class TCPLayer
     static int getLastSocketError();
     // set PartnerSock blocking mode
     bool setBlocking(bool doBlock);
+    void setBusyMessage(const std::string &message) { busyMessage = message; }
 
   protected:
 
@@ -72,7 +75,7 @@ class TCPLayer
     fd_set write_fd_set;  // for async connect
     //  fd_set error_fd_set;
     
-    bool isActive;
+    std::atomic_bool isActive;
 
     bool enabled;
 
@@ -87,5 +90,6 @@ class TCPLayer
     SOCKET TCP_SSock;
     SOCKET PartnerSock;
     char hostname[256];
+    std::string busyMessage;
 };
 

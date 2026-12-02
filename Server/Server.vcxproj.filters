@@ -24,12 +24,24 @@
     <ClCompile Include="DmxDllAccess.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="server_commands.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="lamps.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ServerCallbackHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DmxDllAccess.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server_commands.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lamps.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -159,7 +159,7 @@
   <ItemGroup>
     <ClCompile Include="CallbackHandler.cpp" />
     <ClCompile Include="Client.cpp" />
-    <ClCompile Include="commands.cpp" />
+    <ClCompile Include="client_commands.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Network\Network.vcxproj">
@@ -168,7 +168,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CallbackHandler.h" />
-    <ClInclude Include="commands.h" />
+    <ClInclude Include="client_commands.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,5 +1,5 @@
-#ifndef COMMANDS_H_
-#define COMMANDS_H_
+#ifndef CLIENT_COMMANDS_H_
+#define CLIENT_COMMANDS_H_
 
 #include <stdio.h>
 
@@ -7,11 +7,11 @@
 typedef struct
 {
 	char cmd[10];
-	char lamp[4];
-	char brightness[4];
+	char lamp[17];
+	char brightness[5];
 	char version[9];
-	char user[21];
-	char color[8];
+	char user[33];
+	char color[11];
 	char time_ms[6];
 	bool valid_params;
 }ClientCmdParams_t;
@@ -20,4 +20,4 @@ typedef struct
 ClientCmdParams_t* getClientCmds(void);
 void evaluateCmds(const char* cmds);
 
-#endif /* COMMANDS_H_ */
+#endif /* CLIENT_COMMANDS_H_ */

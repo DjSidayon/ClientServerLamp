@@ -173,8 +173,10 @@ bool TCPLayer::forceDisconnect(SOCKET sock)
 
             connectLostCB();
 
-            // restart server
-            activate();
+            if (ISSOCKETINVALID(TCP_SSock))
+            {
+                activate();
+            }
 
             return true;
         }
@@ -318,10 +320,6 @@ void TCPLayer::workProc()
                     PartnerSock = partner;
                     FD_SET(PartnerSock, &active_fd_set);
 
-                    // shutdown server socket
-                    forceDisconnect(TCP_SSock);
-                    TCP_SSock = INVALID_SOCKET;
-
                     isActive = true;
 
                     // tell management layer
@@ -329,9 +327,17 @@ void TCPLayer::workProc()
                 }
                 else
                 {
-                    // refuse due to other existing conn
+                    size_t sent = 0;
+                    while (sent < busyMessage.length())
+                    {
+                        int rc = send(partner, busyMessage.data() + sent, (int)(busyMessage.length() - sent), 0);
+                        if (rc <= 0)
+                        {
+                            break;
+                        }
+                        sent += (size_t)rc;
+                    }
                     OS_closeSocket(partner);
-                    //"connection refused due to existing client connection");
                 }
             }
         }

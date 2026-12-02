@@ -27,6 +27,7 @@ public:
 #define CONNECTIONLOST (unsigned(-2))
 #define EMPTY (unsigned(0))
 #define DATA (unsigned(1))
+#define CLOSE_CONNECTION (unsigned(2))
 
 struct Telegram
 {
@@ -53,7 +54,9 @@ public:
   bool IsServer();
 
   bool WriteToPartner(const char *buf, unsigned len);
-  bool IsMessagePending() { return m_telegramList_In.size() > 0; }
+  bool CloseConnection(const char *buf, unsigned len);
+  void SetBusyMessage(const std::string &message);
+  bool IsMessagePending();
   bool ProcessMessage();
 
   void workFunc();
