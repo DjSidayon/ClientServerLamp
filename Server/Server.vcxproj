@@ -177,4 +177,8 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <!-- DMX-DLLs neben Server.exe kopieren, sonst findet LoadLibrary sie nicht -->
+  <Target Name="CopyDmxDlls" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\DMX\DMX510dll\DMX510.DLL;$(MSBuildProjectDirectory)\..\DMX\DMX510dll\MPUSBAPI.DLL" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

@@ -106,7 +106,10 @@ bool DmxDllAccess::Init()
     return false;
   }
 //  cout << "found maxChannels >" << maxChannels << "<" << endl;
-  
+
+  // DLL nimmt bei SetLevel hoechstens 508 Kanaele an (gemessen 04.12. mit DMX-510USB: ab 509 kommt false)
+  if (maxChannels > 508) maxChannels = 508;
+
   delete[] myLevels;
   myLevels = new unsigned char[maxChannels+10];   // +10 for safety
 
