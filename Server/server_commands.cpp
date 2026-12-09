@@ -192,7 +192,7 @@ ServerReply_t evaluateServerCmd(const char* line)
 	/* RFC: Sequence of Commands and Replies */
 	if ((g_state == SESSION_WAIT_FOR_HELO) && !entry->allowed_before_helo)
 	{
-		addLine(&reply, "503 Bad sequence, send HELO first");
+		addLine(&reply, "503 Bad sequence, send HELO DRCP/<version> <name>");
 		return reply;
 	}
 	if ((g_state == SESSION_READY) && (cmd == "HELO"))

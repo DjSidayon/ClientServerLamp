@@ -12,5 +12,13 @@ public:
 
   virtual void DataReceived(const char *data, unsigned len);
 
+  bool HasReceivedData() const { return m_dataReceived; }
+  bool HasConnectionLost() const { return m_connectionLost; }
+  void ResetReceivedData() { m_dataReceived = false; }
+
+private:
+  bool m_dataReceived = false;
+  bool m_connectionLost = false;
+
 };
 
