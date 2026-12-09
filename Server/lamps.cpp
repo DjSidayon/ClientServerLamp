@@ -39,7 +39,7 @@ void lampsInit(DmxDllAccess* dmx)
         lamp->configured = true;
         lamp->start_channel = start_channels[i];
         strncpy_s(lamp->name, sizeof(lamp->name), names[i], _TRUNCATE);
-        printf("lamps: Lampe %d '%s' -> Kanaele %d-%d\n",
+        printf("Lampe %d '%s' -> Kanaele %d-%d\n",
             lamp->number, lamp->name, lamp->start_channel, lamp->start_channel + LAMP_CHANNELS - 1);
     }
 

@@ -57,7 +57,6 @@ bool DmxDllAccess::Init()
     return false;
   }
 
-//  cout << " successfully located function GetDMXInterface" << endl;
 
   pSetLevel = (DLL_SetLevel_PTR) GetProcAddress(myDll, "SetLevel");
   if (pSetLevel == 0)
@@ -65,7 +64,6 @@ bool DmxDllAccess::Init()
     cerr << "cannot locate function SetLevel" << endl;
     return false;
   }
-  cout << " successfully located function SetLevel" << endl;
 
   pGetMaxChannels = (DLL_GetMaxChannels_PTR) GetProcAddress(myDll, "GetMaxChannels");
   if (pGetMaxChannels == 0)
@@ -73,7 +71,6 @@ bool DmxDllAccess::Init()
     cerr << "cannot locate function GetMaxChannels" << endl;
     return false;
   }
-//  cout << " successfully located function GetMaxChannels" << endl;
 
   // check interface availability
   const char *txt = GetDMXInterface();

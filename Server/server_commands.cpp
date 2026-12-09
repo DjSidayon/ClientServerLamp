@@ -272,7 +272,7 @@ static void cmdList(const Args_t& args, ServerReply_t* reply)
 		return;
 	}
 
-	addLine(reply, "211-Lamps " + std::to_string(lampsCount()));
+	addLine(reply, "\r\n211-Lamps " + std::to_string(lampsCount()));
 	for (int n = LAMP_MIN; n <= LAMP_MAX; n++)
 	{
 		const Lamp_t* lamp = lampsGetByNumber(n);
@@ -361,7 +361,7 @@ static void cmdDim(const Args_t& args, ServerReply_t* reply)
 /* GET [<lampe>] */
 static void cmdGet(const Args_t& args, ServerReply_t* reply)
 {
-	char line[64];
+	char line[160];
 
 	if (args.size() > 1)
 	{
@@ -386,6 +386,8 @@ static void cmdGet(const Args_t& args, ServerReply_t* reply)
 	}
 
 	lampsTick();   /* RFC: GET liefert waehrend eines Fades die aktuelle Helligkeit */
+	/* Put the GET payload below the client's generic "From Server >>" prefix. */
+	bool first_output_line = true;
 
 	for (int n = LAMP_MIN; n <= LAMP_MAX; n++)
 	{
@@ -394,7 +396,43 @@ static void cmdGet(const Args_t& args, ServerReply_t* reply)
 		{
 			continue;
 		}
-		(void)snprintf(line, sizeof(line), "211-%d 0x%08X %d", lamp->number, (unsigned int)lamp->rgbw, lamp->brightness);
+
+		const unsigned int rgbw = (unsigned int)lamp->rgbw;
+		const unsigned int brightness = (unsigned int)lamp->brightness;
+		const unsigned int red = (((rgbw >> 24) & 0xFFu) * brightness) / 100u;
+		const unsigned int green = (((rgbw >> 16) & 0xFFu) * brightness) / 100u;
+		const unsigned int blue = (((rgbw >> 8) & 0xFFu) * brightness) / 100u;
+		const unsigned int white = ((rgbw & 0xFFu) * brightness) / 100u;
+		const char* color_name = brightness == 0 ? "AUS" : nullptr;
+		for (size_t i = 0; brightness > 0 && i < sizeof(g_color_table) / sizeof(g_color_table[0]); i++)
+		{
+			if (rgbw == g_color_table[i].rgbw)
+			{
+				color_name = g_color_table[i].name;
+				break;
+			}
+		}
+		const char* line_prefix = first_output_line ? "\r\n211-" : "211-";
+
+		if (color_name != nullptr)
+		{
+			std::string display_name = color_name;
+			for (char& character : display_name)
+			{
+				character = (char)tolower((unsigned char)character);
+			}
+			display_name[0] = (char)toupper((unsigned char)display_name[0]);
+			(void)snprintf(line, sizeof(line),
+				"%sLampe %d: %s | Helligkeit %d%% | DMX R=%u G=%u B=%u W=%u",
+				line_prefix, lamp->number, display_name.c_str(), lamp->brightness, red, green, blue, white);
+		}
+		else
+		{
+			(void)snprintf(line, sizeof(line),
+				"%sLampe %d: RGBW 0x%08X | Helligkeit %d%% | DMX R=%u G=%u B=%u W=%u",
+				line_prefix, lamp->number, rgbw, lamp->brightness, red, green, blue, white);
+		}
+		first_output_line = false;
 		addLine(reply, line);
 	}
 	addLine(reply, "211 End");
@@ -465,7 +503,7 @@ static void cmdInfo(const Args_t& args, ServerReply_t* reply)
 		return;
 	}
 
-	addLine(reply, "211-" DRCP_VERSION);
+	addLine(reply, "\r\n211-" DRCP_VERSION);
 	addLine(reply, "211-Lamps " + std::to_string(lampsCount()));
 	addLine(reply, lampsInterfaceOk() ? "211-Interface OK" : "211-Interface MISSING");
 #if (DRCP_SUPPORT_FADE == 0)
