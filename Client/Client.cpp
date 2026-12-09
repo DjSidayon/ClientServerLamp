@@ -128,11 +128,6 @@ int main(int argc, char *argv[])
             memset(inputstr, 0, sizeof(inputstr));
             std::cin.getline(inputstr, sizeof(inputstr));
 
-            if (_stricmp(inputstr, "ENDE") == 0)
-            {
-                strcpy_s(inputstr, sizeof(inputstr), "QUIT");
-            }
-
             evaluateCmds(inputstr);
             ClientCmdParams_t *params = getClientCmds();
             std::string command = params->valid_params ? buildCommand(*params) : inputstr;
