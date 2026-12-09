@@ -3,7 +3,7 @@
 
 void CallbackHandler::NewConnectionCB(const char *hostname)
 {
-    std::cout << "Connection to '" << hostname << "' server established.\n" << std::endl;
+    std::cout << "Connection to '" << hostname << "' server established." << std::endl;
 }
 
 void CallbackHandler::ConnectionLost()

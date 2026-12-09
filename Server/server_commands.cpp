@@ -162,7 +162,7 @@ ServerReply_t evaluateServerCmd(const char* line)
 	std::string cmd;
 	Args_t      args;
 
-	printf("From Client >> %s\n", line);
+	printf("\nFrom Client >> %s\n", line);
 
 	size_t argc = splitArgs(line, &cmd, &args);
 	if (cmd.empty())
